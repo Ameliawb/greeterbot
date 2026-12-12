@@ -1,0 +1,63 @@
+{
+  "components": [
+    {
+      "name": "cam",
+      "api": "rdk:component:camera",
+      "model": "webcam",
+      "attributes": {}
+    },
+    {
+      "name": "arm",
+      "api": "rdk:component:arm",
+      "model": "fake",
+      "attributes": {
+        "arm-model": "ur5e"
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      }
+    }
+  ],
+  "packages": [
+    {
+      "name": "effdet0",
+      "package": "bill/effdet0",
+      "type": "ml_model",
+      "version": "latest"
+    }
+  ],
+  "modules": [
+    {
+      "type": "registry",
+      "name": "viam_tflite_cpu",
+      "module_id": "viam:tflite_cpu",
+      "version": "latest"
+    }
+  ],
+  "services": [
+    {
+      "name": "effdet0_model",
+      "api": "rdk:service:mlmodel",
+      "model": "viam:mlmodel-tflite:tflite_cpu",
+      "attributes": {
+        "package_reference": "bill/effdet0",
+        "model_path": "${packages.ml_model.effdet0}/efficientdet0.tflite",
+        "label_path": "${packages.ml_model.effdet0}/effdetlabels.txt"
+      }
+    },
+    {
+      "name": "people_detector",
+      "api": "rdk:service:vision",
+      "model": "mlmodel",
+      "attributes": {
+        "mlmodel_name": "effdet0_model",
+        "camera_name": "cam"
+      }
+    }
+  ]
+}
