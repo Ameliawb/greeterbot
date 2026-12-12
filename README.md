@@ -6,7 +6,9 @@ A simulated robot arm that notices people with a webcam, turns to them, says hel
 | --- | --- | --- |
 | ![The simulated arm turned to one side with an empty room in the camera view](docs/1-idle-scan.jpg) | ![The arm facing a person standing in the camera view](docs/2-person-across-room.jpg) | ![The arm facing a person sitting close to the camera](docs/3-person-close.jpg) |
 
-Each still shows the Viam 3D scene, Greeter's log, and my laptop camera. `demo.mp4` is the full 74-second run.
+Each still shows the Viam 3D scene, Greeter's log, and my laptop camera. The full 74-second run (also in the repo as `demo.mp4`):
+
+https://github.com/user-attachments/assets/101efa48-4799-4ba4-b639-65a9c1f65bc1
 
 ## The three questions you asked
 
